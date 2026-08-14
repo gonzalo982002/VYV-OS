@@ -36,3 +36,8 @@ npm run dev
 - **K2 — Esquema de base de datos:** listo. Ver `supabase/README.md`.
   Modelo completo de la sección 3.1, políticas RLS de los 4 roles,
   datos semilla. Validado contra un Postgres real.
+- **K3 — Capa de dominio:** listo. Ver `src/domain/README.md`. Cálculo
+  puro sin React: multi-moneda, margen de campaña, comisiones con mínimo
+  garantizado, calendario de facturación y el motor `accionesPendientes`.
+  27 casos de prueba corridos de verdad (compilado y ejecutado con
+  `tsc`/`node`, ya que `vitest` todavía no está instalado en este entorno).
