@@ -1,0 +1,169 @@
+/*
+  VYV — Centro de Mando v2
+  Fuente única de verdad para tokens visuales. No duplicar estos valores
+  en ningún componente ni pantalla — todo se consume desde acá vía
+  variables CSS (y desde tailwind.config.js, que las referencia con var()).
+*/
+
+:root {
+  /* ---------- 2.1 Color ---------- */
+  --bg-void: #08090a;
+  --bg-surface: #101114;
+  --bg-elevated: #16181c;
+  --bg-inset: #0c0d0f;
+  --bg-rail: #0a0b0d;
+
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.1);
+  --border-focus: rgba(166, 255, 61, 0.45);
+
+  --text-primary: #f2f3f5;
+  --text-secondary: #a1a5ad;
+  --text-tertiary: #6a6e77;
+  --text-disabled: #45484f;
+
+  --accent-lime: #a6ff3d;
+  --accent-lime-dim: #2e5b12;
+  --accent-lime-glow: rgba(166, 255, 61, 0.35);
+
+  --accent-mint: #34e39b;
+  --accent-mint-soft: rgba(52, 227, 155, 0.28);
+
+  --signal-yellow: #f2ff57;
+  --signal-danger: #ff5c72;
+  --signal-warn: #ffb020;
+  --signal-info: #4c8dff;
+  --signal-violet: #a56bff;
+  --signal-magenta: #e2477e;
+
+  --grad-detail: linear-gradient(
+    165deg,
+    #0a4b8f 0%,
+    #2b3e9e 32%,
+    #6b3aa0 63%,
+    #b8456e 100%
+  );
+  --grad-score: linear-gradient(
+    90deg,
+    #ff4d6d 0%,
+    #ffb020 28%,
+    #f2ff57 52%,
+    #a6ff3d 74%,
+    #34e39b 100%
+  );
+  --grad-amount: linear-gradient(90deg, #6b3aa0 0%, #ffb020 70%, #ffd84d 100%);
+  --grad-chart-fill: linear-gradient(
+    180deg,
+    rgba(52, 227, 155, 0.3) 0%,
+    rgba(52, 227, 155, 0.04) 100%
+  );
+
+  /* ---------- 2.3 Espaciado y forma ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  --radius-panel: 24px;
+  --radius-card: 20px;
+  --radius-tile: 14px;
+  --radius-ctrl: 12px;
+  --radius-pill: 999px;
+
+  /* ---------- 2.2 Tipografía ---------- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  background-color: var(--bg-void);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+}
+
+/* Todos los números del sistema usan tabular-nums (2.2). */
+.tabular-nums,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Utilidades tipográficas (2.2) ---------- */
+/* Tamaño / line-height / peso exactos por rol. Regla dura: ningún número
+   mayor a 28px lleva peso 600 o 700 — por eso display-xl/l/m nunca superan 400. */
+
+.text-display-xl {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-display-l {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-display-m {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-title {
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.text-body {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.text-label {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.text-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.text-micro {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
