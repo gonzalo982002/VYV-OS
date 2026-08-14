@@ -33,3 +33,6 @@ npm run dev
   color/tipografía/espaciado/radio (sección 2.1–2.3 del documento de
   arranque) y Tailwind configurado para consumirlos. Todavía no hay
   pantallas implementadas.
+- **K2 — Esquema de base de datos:** listo. Ver `supabase/README.md`.
+  Modelo completo de la sección 3.1, políticas RLS de los 4 roles,
+  datos semilla. Validado contra un Postgres real.
